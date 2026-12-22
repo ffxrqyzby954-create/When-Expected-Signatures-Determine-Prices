@@ -1,0 +1,277 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Sig}{\operatorname{Sig}}
+\newcommand{\Xs}{X^*}
+\newcommand{\ve}{\varepsilon}
+\hypersetup{pdfauthor={Zhouding Liu},pdftitle={When Expected Signatures Determine Prices}}
+\title{When Expected Signatures Determine Prices}
+\author{Zhouding Liu}
+\date{December 22, 2026. Preliminary Research Draft --- Version 1.0}
+\subjclass[2020]{Primary 60G44, 44A60. Secondary 60H05, 91G20}
+\keywords{Expected signature, moment problem, martingale, calibration, marginal distribution}
+\begin{document}
+\begin{abstract}
+Suppose the price of every coordinate of the time-augmented signature of a continuous martingale is known. We give a necessary and sufficient condition on a log-convex upper bound for its terminal moments under which these prices determine its law throughout the class. The condition differs for positive and real-valued martingales. When it fails, for each fixed $k$ we construct two martingales with the same expected signature at every horizon and the same joint laws at every choice of $k$ observation dates. A bounded Lipschitz claim at $k+1$ dates separates them. The counterexamples can have smooth finite-dimensional densities and strictly positive variance rates. The construction uses a random scale to hide the dependence between the times at which successive risks are resolved.
+\end{abstract}
+\maketitle
+
+\section{The identification question}
+
+A time coordinate in the signature makes it possible to recover joint price moments at specified dates. Can the moments leave any uncertainty about the price of a bounded claim if, in addition, the entire joint law at each pair of dates is observed? We give an exact answer in terms of moment growth. The same answer holds if the number of dates quoted together is any fixed integer.
+
+All prices are discounted. Let $X$ be a real continuous martingale on $[0,1]$. We use the ordinary, unnormalized Stratonovich signature of $(t,X_t)$. Its coordinate for the empty word is one. For a word $w$ on the letters $0,1$ define
+\[
+ S_{w0}(t)=\int_0^t S_w(s)\dd s,\qquad
+ S_{w1}(t)=\int_0^t S_w(s)\circ\dd X_s .
+\]
+Write $A(X)=(\E S_w(1))_w$. For an integer $k\ge1$, let $D_k(X)$ be the collection of joint laws of $X$ at all ordered lists of $k$ deterministic dates, indexed by those dates. Equivalently, $D_k$ specifies all bounded continuous payoffs monitored at any $k$ dates. Set $D_0$ equal to the empty collection.
+
+Let $M_0=1$, $M_n>0$, and assume that
+\[
+ m_n=M_n/M_{n-1},\qquad n\ge1,
+\]
+is nondecreasing. Multiplying $M_n$ by a geometric factor changes none of the classes below, so we take $m_1\ge1$. In both classes require
+\begin{equation}\label{eq:growth}
+ \E|X_1|^n\le C^n M_n\quad (n\ge1)
+\end{equation}
+for some finite $C$ depending on the law. The class $\calC_1(M)$ consists of all such martingales with $X_0=0$. The class $\calC_2(M)$ consists of strictly positive ones with $X_0=1$. Write $\Xs=\sup_{t\le1}|X_t|$. Doob's inequality gives finite moments of every order for $\Xs$.
+
+\begin{theorem}\label{th:main}
+Let $b\in\{1,2\}$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\displaystyle\sum_{n\ge1}m_n^{-1/b}=\infty$.
+\item $A$ determines the path law throughout $\calC_b(M)$.
+\item For some finite $k\ge1$, $(A,D_k)$ determines the path law throughout $\calC_b(M)$.
+\end{enumerate}
+When \textup{(i)} fails, for every $k\ge1$ there are two members with identical $D_k$ and identical expected signatures at every horizon. Some bounded nonnegative Lipschitz payoff observed at $k+1$ dates has different expectations. The pair may be chosen with all of the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item The bound \eqref{eq:growth} holds for $\Xs$ in place of $|X_1|$, with a possibly different constant.
+ \item Every vector of prices at distinct strictly positive dates has a smooth density.
+ \item The quadratic variation is absolutely continuous with a strictly positive derivative almost everywhere. For $b=2$ the prices stay above $1/4$.
+\end{enumerate}
+\end{theorem}
+
+The criterion concerns injectivity on a class. It does not assert that every law in a class failing (i) is ambiguous. The difference between the two powers comes from the moment problem on the line and on the positive half-line.
+
+\begin{corollary}\label{co:threshold}
+For the class with $\E\exp(c|X_1|^\alpha)<\infty$ for some $c>0$, $\alpha>0$, the threshold for identification is $\alpha\ge 1$ on the line and $\alpha\ge1/2$ for positive prices. More generally, for
+\[
+ m_n=n^b(\log(e+n))^\gamma,\qquad \gamma\ge0,
+\]
+identification in $\calC_b(M)$ holds exactly for $\gamma\le b$. The ambiguity below the exponential threshold can occur for a single pair satisfying every strictly smaller positive power condition simultaneously, for each fixed $k$.
+\end{corollary}
+
+\begin{proof}
+The exponential bound is equivalent to \eqref{eq:growth} with $M_n=(n!)^{1/\alpha}$. Indeed maximizing $x^n e^{-cx^\alpha}$ gives one direction. In the other direction apply Markov's inequality with $n=\lfloor(x/(2C))^\alpha\rfloor$ for large $x$ and use $n!\le n^n$. This gives an exponential tail in $x^\alpha$ and hence the assertion after decreasing $c$. The two series tests now follow from Theorem~\ref{th:main}. For the final assertion take any $\gamma>b$ in the logarithmic example. For each $1/\alpha>b$ its ratios are bounded by a constant times $n^{1/\alpha}$.
+\end{proof}
+
+\subsection*{Relation to earlier work}
+Chevyrev and Lyons \cite{CL} give criteria in terms of the expected signature itself. Chevyrev and Oberhauser \cite{CO} introduce a normalization yielding characteristic features. Our question concerns the ordinary signature in the inverse problem of \cite[D10]{MF}. For deterministic augmentation, Hager and Pelizzari \cite[Section~4]{HP} recover correlators and prove identification under marginal moment determinacy. We recall the elementary scalar calculation below. The sufficiency argument combines this principle with classical moment criteria \cite{Lin}. The issue here is necessity within continuous martingale models, even under additional observations of joint laws. For comparison, fake Brownian motions \cite{B} preserve all one-date prices, but Gaussian marginals already fall on the identifying side once time-augmented expected signatures are supplied.
+
+
+\section{What the signature records}
+
+\begin{lemma}\label{le:mom}
+For scalar continuous martingales with a common deterministic start and moments of all orders of the running absolute maximum, equality of $A$ is equivalent to equality of all mixed moments at arbitrary finite lists of dates. These equalities imply equality of expected signatures at every horizon.
+\end{lemma}
+
+\begin{proof}
+For $j\ge0$, $\int_0^1 t^j(X_t-X_0)\dd t$ is a linear combination of signature coordinates. Indeed, $t^j=j! S_{0^j}(t)$, and the Stratonovich product rule gives the shuffle identity for $S_{0^j}(t)S_1(t)$, after which one appends a time letter. Products of these integrals are again linear combinations by the same identity. The constant start therefore allows recovery of all polynomial integrals on $[0,1]^r$ of
+\[
+ (t_1,\ldots,t_r)\longmapsto\E[X_{t_1}\cdots X_{t_r}].
+\]
+This function is continuous by domination. Polynomials are dense in the continuous functions on the cube, so the integrals determine it everywhere, including coinciding dates.
+
+In the other direction, for $w=1^{a_0}0\,1^{a_1}\cdots0\,1^{a_\ell}$, $a_i\ge0$, put $s_0=0$ and $s_{\ell+1}=T$. Then
+\begin{equation}\label{eq:simplex}
+ S_w(T)=\int_{0<s_1<\dots<s_\ell<T}
+ \prod_{i=0}^\ell \frac{(X_{s_{i+1}}-X_{s_i})^{a_i}}{a_i!}
+ \dd s_1\cdots\dd s_\ell .
+\end{equation}
+A factor with exponent zero is one. To check the recursion, expand the last factor as a polynomial in $X_T$ with finite-variation coefficients. For $a_\ell>0$ the boundary term at $s_\ell=T$ vanishes and the Stratonovich rule decreases the last exponent by one. For $a_\ell=0$ and $\ell>0$ the last integration appends a time letter. The case $\ell=0$ is the chain rule. This also proves integrability and justifies taking expectations in \eqref{eq:simplex} by the moment hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, sufficiency]
+Fix a vector of observations $V=(X_{t_1},\ldots,X_{t_r})$. In the real case every projection $a\cdot V$ has even moment of order $2n$ at most $(C\|a\|_1)^{2n}M_{2n}$ by conditional Jensen and Minkowski. Since $M_{2n}^{1/(2n)}\le m_{2n}$, the Hamburger Carleman series diverges by (i), using monotonicity to take the even subseries. By Lemma~\ref{le:mom} and the one-dimensional Carleman theorem, every projection is determined.
+
+In the positive case replace $V$ by $(\ve_j\sqrt{V_j})_{j=1}^r$, with independent fair signs independent of $V$. All mixed moments of this vector are known, since odd exponents give zero. For any projection its $2n$-norm is bounded by $\|a\|_1\sqrt C M_n^{1/(2n)}\le\|a\|_1\sqrt{C m_n}$. Again Carleman's condition holds. In each case Cram\'er--Wold gives the joint law, followed in the positive case by squaring each coordinate. Continuous paths are determined in law by evaluations at rational dates. This proves (i) implies (ii), and (ii) implies (iii) immediately.
+\end{proof}
+
+\section{A scale with undetectable changes of weight}
+
+Suppose henceforth that $\sum_n m_n^{-1/b}<\infty$. We construct the required perturbation of a probability measure directly, in order to retain the prescribed moment bounds. The perturbation is a Stieltjes class type of construction \cite{St} in the positive case.
+
+\begin{lemma}\label{le:scale}
+There exist a positive random variable $R$ with law $\lambda$, a function $|h|\le1$ and an open interval $I$ of positive $\lambda$-mass on which $h>0$, such that
+\[
+ \E R^n\le C_0^n M_n\quad(n\ge1),\qquad
+ \int r^j h(r)\lambda(\dd r)=0
+ \quad\begin{cases}
+ j=0,2,4,\ldots,&b=1,\\
+ j=0,1,2,\ldots,&b=2.
+ \end{cases}
+\]
+For $b=2$ one can require $R\ge1$.
+\end{lemma}
+
+\begin{proof}
+Put $d_j=m_j^{-1/b}$ and $L=1+\sum_j d_j$. The sum of independent uniform variables on $[-1,1]$ and $[-d_j,d_j]$, $j\ge1$, converges absolutely, has support in $[-L,L]$ and has characteristic function
+\[
+ F(x)=\operatorname{sinc}(x)\prod_{j\ge1}\operatorname{sinc}(d_jx),
+ \qquad \operatorname{sinc}(v)=\sin(v)/v,\quad \operatorname{sinc}(0)=1.
+\]
+Thus $F^2$ is integrable and nonnegative with positive integral $J$. For every $n\ge1$,
+\[
+ |x|^{bn} F(x)^2\le \operatorname{sinc}(x)^2 M_n .
+\]
+Indeed use $|\operatorname{sinc}(v)|\le\min(1,|v|^{-1})$ on $b$ of the two copies of each of the first $n$ factors indexed by $j$. In particular all moments exist. Fourier inversion shows that the Fourier transform of $F^2$ vanishes outside $[-2L,2L]$, since $F^2$ is the characteristic function of a sum of two independent copies. At any $a>2L$ all its derivatives vanish. Consequently
+\[
+ \int_{\R} x^j\cos(ax) F(x)^2\dd x=0\qquad(j\ge0).
+\]
+Take $U$ with density $F^2/J$. For $b=1$ use $R=|U|$ and $h(r)=\cos(ar)$. For $b=2$ use $R=1+U^2$ and $h(r)=\cos(a\sqrt{r-1})$ on $[1,\infty)$. The moment estimates follow from the displayed bound and $(1+U^2)^n\le 2^{n-1}(1+U^{2n})$. Continuity near $U=0$ supplies the desired interval in each case.
+\end{proof}
+
+
+\section{When successive risks are resolved}
+
+Fix $k\ge1$, put $l=k+1$, and divide $[0,1]$ into $l+1$ consecutive closed intervals with disjoint interiors. The first interval is for initialization. Call the remaining intervals blocks $1,\ldots,l$, with midpoints $t_1,\ldots,t_l$. Put $a=1/(4l)$.
+
+Use two probability laws labelled by $\sigma\in\{+1,-1\}$. Draw $R$ as in Lemma~\ref{le:scale}. Given $R=r$ choose a vector $B\in\{0,1\}^l$ with
+\begin{equation}\label{eq:parity}
+ \Pp_\sigma(B=v\mid R=r)=2^{-l}
+ \big(1+\sigma h(r)(-1)^{\sum_j v_j}\big).
+\end{equation}
+Under either law every proper subvector consists of independent fair bits, even conditionally on $R$. The variable $B_j$ decides when the risk in block $j$ is resolved.
+
+\subsection{Elementary martingales}
+Let $H$ be Brownian motion stopped at its first exit from $(-1,1)$, run at time $u/(1-u)$ for $0\le u<1$ and continued at $u=1$ by its terminal sign. This is a bounded continuous martingale with symmetric path law. In each block $j$ use an independent copy, run on its first half if $B_j=1$ and on its second half if $B_j=0$. More precisely rescale the chosen half linearly to $[0,1]$, extend by zero before that half and by the terminal sign $\eta_j$ afterwards. Write $H_j(t)$ for the resulting process. The copies before time changes are independent of $(R,B)$.
+
+For the positive model we need a second martingale. Let $W$ on $[0,1]$ in state space solve
+\[
+ \dd W_s=\sqrt{W_s(1-W_s)}\dd Z_s,\qquad W_0=x\in[0,1],
+\]
+with $Z$ a Brownian motion and absorbing endpoints. The diffusion exists, for instance by extending the coefficient by zero and using the one-dimensional existence and pathwise uniqueness theorem for bounded $1/2$-H\"older diffusion coefficients. Absorption follows by uniqueness. The bounded martingale has a limit $W_\infty$ and
+\[
+ \E_x[W_s(1-W_s)]=x(1-x)e^{-s}.
+\]
+Thus $W_\infty$ takes values in $\{0,1\}$ and has mean $x$. This diffusion preserves polynomials \cite{FL}. Indeed It\^o's formula for the $p$th power gives derivative of its expectation equal to
+\[
+ \tfrac12 p(p-1)(\E_x W_s^{p-1}-\E_x W_s^p),\qquad p\ge2 .
+\]
+Solving this triangular system shows that the transition operator takes degree $p$ into degree at most $p$. The same holds at infinity by the Bernoulli limit. Conditioning successively proves that any joint monomial of total degree $p$ in the values, possibly including $W_\infty$, has expectation polynomial in $x$ of degree at most $p$.
+
+\subsection{Initialization and prices}
+On the initialization interval write $u$ for normalized elapsed time. In the first case take an extra independent $H_0$ with the law of $H$ and terminal sign $\eta_0$. In the second case use $W$ with $x=1/(2R)$ driven by independent noise. The price on this interval and subsequently is given by
+\begin{align}
+ b=1:\qquad &X=R H_0(u),&
+ X_t&=R\left(\eta_0+a\sum_{j=1}^l H_j(t)\right),\label{eq:real}\\
+ b=2:\qquad &X=\tfrac12+R W_{u/(1-u)},&
+ X_t&=\tfrac12+R W_\infty\left(1+a\sum_{j=1}^l H_j(t)\right).\label{eq:pos}
+\end{align}
+Use the limiting value at $u=1$. The sums have absolute value at most $l$ before multiplying by $a$. Hence prices in \eqref{eq:pos} are at least $1/2$ and in both models $\Xs\le1+2R$.
+
+These are true martingales. One may reveal $(R,B)$ at the start and then reveal each noise only as its clock runs. Conditional on the initial variables the initialization has deterministic starting price $0$ or $1$. Each subsequent term adds a bounded martingale multiplied by a quantity known at the start of its block. Integrability follows from the preceding bound. Restricting to the price filtration preserves the martingale property. The brackets are absolutely continuous on the open running intervals by time change. They remain so on the whole horizon since there are only finitely many endpoints and the brackets are continuous and finite.
+
+\subsection{Agreement of the calibration data}
+An observation in the interior of a block depends on its own bit and on no other bit. All completed blocks have already paid their terminal signs, independent of the schedule. The initialization and block endpoints require no bits. Thus any $k$ dates depend on a proper subvector of $B$ and the independent noises, conditionally on $R$. Equation~\eqref{eq:parity} proves equality of $D_k$.
+
+Now take a monomial at \emph{any} finite list of dates and condition on $R=r$ and $B=v$. In \eqref{eq:real} its conditional expectation is a constant depending on $v$ and the dates times $r^p$, where $p$ is the total degree. For odd $p$ the constant vanishes by simultaneous sign reversal. In \eqref{eq:pos} expand around $1/2$. Each term of degree $q$ in the centered factors contributes $r^q$ times a polynomial of degree at most $q$ in $1/(2r)$, by the initialization calculation and independence of the block noises. It is therefore polynomial in $r$ with nonnegative integer exponents. The difference of expectations between the two laws is a finite sum of integrals of these expressions against $h(r)\lambda(\dd r)$, with coefficients from \eqref{eq:parity}. All vanish by Lemma~\ref{le:scale}. Lemma~\ref{le:mom} proves the asserted agreement of signatures.
+
+\subsection{A separating observation}
+For \eqref{eq:real} set $Y_j=|X_{t_j}|$ and declare success certain. For \eqref{eq:pos} set $Y_j=X_{t_j}-1/2$ and declare success when $W_\infty=1$. Write $p(r)=1$ or $p(r)=1/(2r)$ respectively for the conditional success probability. On failure all $Y_j$ vanish. On success
+\[
+ Y_j=R\left(1+a\sum_{i<j}\xi_i+a B_j\xi_j\right)
+\]
+with independent fair signs $\xi_i$, conditionally on $R,B$ and success. In the real case these signs are $\eta_0\eta_i$, since the expression in parentheses in \eqref{eq:real} retains the sign of $\eta_0$.
+
+Consider the observation event
+\begin{equation}\label{eq:event}
+ Y_1\in I,\qquad Y_j=(1+ja)Y_1,\quad 2\le j\le l ,
+\end{equation}
+where $I\subset(0,\infty)$ is from Lemma~\ref{le:scale}. If $B_1=1$ then $Y_2/Y_1\le1+a/(1-a)<1+2a$. Thus \eqref{eq:event} requires $B_1=0$ and $Y_1=R$. Equality at $j=2$ now requires both signs positive and $B_2=1$. Inductively every subsequent equality requires another positive sign and an early resolution. Conversely these conditions suffice. Hence the probability under the plus law minus that under the minus law equals
+\[
+ 2^{1-2l}(-1)^{l-1}\int_I p(r)h(r)\lambda(\dd r)\ne0.
+\]
+This proves separation before smoothing.
+
+
+\section{Smoothing and a bounded claim}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+In both models add an independent copy in law of the same bounded continuous martingale
+\[
+ N_t=g(t,Z'_t),\qquad g(t,x)=\tfrac14\E[\tanh(x+\sqrt{1-t}\,G)],
+\]
+where $Z'$ is an independent Brownian motion and $G$ in the formula is standard normal. This martingale starts at zero and is bounded in absolute value by $1/4$. It has variance rate $g_x(t,Z'_t)^2>0$. Independence gives zero cross variation with the original martingale, for instance since their product is a martingale. Thus both sums have the asserted variance property. The moment bounds and the positivity requirement persist. Independence preserves equality of the $k$-date laws and of all polynomial moments by expansion.
+
+For distinct positive dates the vector of noise values has a smooth compactly supported density. Indeed the Gaussian vector has nonsingular covariance, and each $x\mapsto g(t,x)$ is a smooth increasing bijection onto $(-1/4,1/4)$. Its derivatives of positive orders are bounded, and
+\[
+ g_x(t,x)\ge c\,e^{-2|x|}\qquad(0\le t\le1)
+\]
+by restricting to $|G|\le1$. In the change-of-variables density every differentiation in an output coordinate acts by $g_x^{-1}\partial_x$. Thus each derivative in the open box is bounded in input coordinates by a polynomial times $\exp(C\|x\|-c'\|x\|^2)$, with constants depending on the derivative and dates. All derivatives vanish at the boundary and extension by zero is smooth. Convolution gives the density assertion for the sums.
+
+Finally the noise characteristic function is real analytic on the real frequency space, because the noise vector is bounded. It is one at the origin, hence nonzero on a dense set. At the $l$ midpoints the two original characteristic functions differ on a nonempty open set by \eqref{eq:event}. Their products with the noise characteristic function therefore still differ. At some frequency $u$ either $1+\cos(u\cdot x)$ or $1+\sin(u\cdot x)$ has different expectations. Each is a bounded nonnegative Lipschitz claim. This contradicts (iii) whenever (i) fails and finishes the proof.
+\end{proof}
+
+In particular, equality of all vanilla prices at all maturities and of all signature prices is consistent with a disagreement over a two-date claim. For every fixed $k$ the ambiguity persists after adding the entire set of $k$-date quotes, with the distinguishing dates and models allowed to depend on $k$. One pair cannot agree at all finite lists of dates and still have different continuous path laws.
+
+\begin{thebibliography}{9}
+\bibitem{B} M. Beiglb\"ock, G. Lowther, G. Pammer and W. Schachermayer, Faking Brownian motion with continuous Markov martingales, \href{https://arxiv.org/abs/2109.12927}{arXiv:2109.12927}.
+\bibitem{CL} I. Chevyrev and T. Lyons, Characteristic functions of measures on geometric rough paths, \emph{Ann. Probab.} \textbf{44} (2016), 4049--4082.
+\bibitem{CO} I. Chevyrev and H. Oberhauser, Signature moments to characterize laws of stochastic processes, \emph{J. Mach. Learn. Res.} \textbf{23} (2022), no.~176, 1--42.
+\bibitem{FL} D. Filipovi\'c and M. Larsson, Polynomial diffusions and applications in finance, \href{https://arxiv.org/abs/1404.0989}{arXiv:1404.0989}.
+\bibitem{HP} P. P. Hager and L. Pelizzari, Expected signatures via partial integration, coordinate change and symmetrization, \href{https://arxiv.org/abs/2607.29534}{arXiv:2607.29534}, 2026.
+\bibitem{Lin} G. D. Lin, Recent developments on the moment problem, \emph{J. Stat. Distrib. Appl.} \textbf{4} (2017), article 5.
+\bibitem{MF} MathFinLib, \href{https://github.com/formal-applied-math/mathfinlib/blob/main/docs/open-problems.md}{Open problems in mathematical finance}, earlier survey, D10, accessed December 22, 2026.
+\bibitem{St} J. Stoyanov, Stieltjes classes for moment-indeterminate probability distributions, \emph{J. Appl. Probab.} \textbf{41A} (2004), 281--294.
+\end{thebibliography}
+\end{document}
